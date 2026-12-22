@@ -1,0 +1,69 @@
+{
+  "name": "herdshield",
+  "version": "1.0.0",
+  "description": "Zero-dependency, storage-agnostic cache stampede firewall combining XFetch probabilistic early expiration, singleflight coalescing, stale-while-revalidate, and TTL jitter.",
+  "keywords": [
+    "cache",
+    "stampede",
+    "thundering-herd",
+    "xfetch",
+    "singleflight",
+    "swr",
+    "stale-while-revalidate",
+    "redis",
+    "upstash",
+    "cloudflare-kv",
+    "edge",
+    "zero-dependency",
+    "typescript"
+  ],
+  "homepage": "https://github.com/sabtain05/herdshield#readme",
+  "bugs": {
+    "url": "https://github.com/sabtain05/herdshield/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sabtain05/herdshield.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Sabtain Ali",
+    "email": "sabtainalipk144@gmail.com",
+    "url": "https://github.com/sabtain05"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "node scripts/build.mjs --check",
+    "test": "node --test tests/*.test.mjs && node tests/cjs-smoke.cjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
